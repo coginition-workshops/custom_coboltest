@@ -122,6 +122,17 @@ public class ReferenceDataController {
             @PathVariable String cbsa) {
 
         WageIndexLookupResponse response = wageIndexService.lookupWageIndex(cbsa);
+
+        if (response == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        boolean hasLtch = response.getLtchWageIndexes() != null && !response.getLtchWageIndexes().isEmpty();
+        boolean hasIpps = response.getIppsWageIndexes() != null && !response.getIppsWageIndexes().isEmpty();
+        if (!hasLtch && !hasIpps) {
+            return ResponseEntity.notFound().build();
+        }
+
         return ResponseEntity.ok(response);
     }
 }
