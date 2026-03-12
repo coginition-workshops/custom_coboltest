@@ -2,7 +2,7 @@
 -- Parsed from COBOL copybooks BLEND152 and IRFBN105
 
 -- LTCH Blend Wage Index data: 66 entries
-INSERT INTO ltch_blend_wage_index (provider_no, wage_index) VALUES
+INSERT INTO ltch_blend_wage_index (provider_id, wage_index) VALUES
   ('012012', 0.8574),
   ('072003', 1.2257),
   ('072004', 1.1837),
